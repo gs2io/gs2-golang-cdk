@@ -22,6 +22,15 @@ import (
 
 var _ = AcquireAction{}
 
+type NamespaceEnableCollaborateChat string
+
+const NamespaceEnableCollaborateChatEnable = NamespaceEnableCollaborateChat("enable")
+const NamespaceEnableCollaborateChatDisable = NamespaceEnableCollaborateChat("disable")
+
+func (p NamespaceEnableCollaborateChat) Pointer() *NamespaceEnableCollaborateChat {
+	return &p
+}
+
 type Namespace struct {
 	CdkResource
 	stack       *Stack
@@ -44,6 +53,8 @@ type Namespace struct {
 	LeaveGuildScript                             *ScriptSetting
 	ChangeRoleScript                             *ScriptSetting
 	DeleteGuildScript                            *ScriptSetting
+	EnableCollaborateChat                        NamespaceEnableCollaborateChat
+	CollaborateChatNamespaceId                   *string
 	LogSetting                                   *LogSetting
 }
 
@@ -66,6 +77,8 @@ type NamespaceOptions struct {
 	LeaveGuildScript                             *ScriptSetting
 	ChangeRoleScript                             *ScriptSetting
 	DeleteGuildScript                            *ScriptSetting
+	EnableCollaborateChat                        NamespaceEnableCollaborateChat
+	CollaborateChatNamespaceId                   *string
 	LogSetting                                   *LogSetting
 }
 
@@ -94,6 +107,8 @@ func NewNamespace(
 		LeaveGuildScript:                             options.LeaveGuildScript,
 		ChangeRoleScript:                             options.ChangeRoleScript,
 		DeleteGuildScript:                            options.DeleteGuildScript,
+		EnableCollaborateChat:                        options.EnableCollaborateChat,
+		CollaborateChatNamespaceId:                   options.CollaborateChatNamespaceId,
 		LogSetting:                                   options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
@@ -162,6 +177,10 @@ func (p *Namespace) Properties() map[string]interface{} {
 	}
 	if p.DeleteGuildScript != nil {
 		properties["DeleteGuildScript"] = p.DeleteGuildScript.Properties()
+	}
+	properties["EnableCollaborateChat"] = p.EnableCollaborateChat
+	if p.CollaborateChatNamespaceId != nil {
+		properties["CollaborateChatNamespaceId"] = p.CollaborateChatNamespaceId
 	}
 	if p.LogSetting != nil {
 		properties["LogSetting"] = p.LogSetting.Properties()

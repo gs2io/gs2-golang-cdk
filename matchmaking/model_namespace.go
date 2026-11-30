@@ -60,6 +60,15 @@ func (p NamespaceEnableCollaborateSeasonRating) Pointer() *NamespaceEnableCollab
 	return &p
 }
 
+type NamespaceEnableCollaborateChat string
+
+const NamespaceEnableCollaborateChatEnable = NamespaceEnableCollaborateChat("enable")
+const NamespaceEnableCollaborateChatDisable = NamespaceEnableCollaborateChat("disable")
+
+func (p NamespaceEnableCollaborateChat) Pointer() *NamespaceEnableCollaborateChat {
+	return &p
+}
+
 type Namespace struct {
 	CdkResource
 	stack       *Stack
@@ -80,6 +89,8 @@ type Namespace struct {
 	EnableCollaborateSeasonRating                 NamespaceEnableCollaborateSeasonRating
 	CollaborateSeasonRatingNamespaceId            *string
 	CollaborateSeasonRatingTtl                    *int32
+	EnableCollaborateChat                         NamespaceEnableCollaborateChat
+	CollaborateChatNamespaceId                    *string
 	ChangeRatingScript                            *ScriptSetting
 	JoinNotification                              *NotificationSetting
 	LeaveNotification                             *NotificationSetting
@@ -105,6 +116,8 @@ type NamespaceOptions struct {
 	EnableCollaborateSeasonRating                 NamespaceEnableCollaborateSeasonRating
 	CollaborateSeasonRatingNamespaceId            *string
 	CollaborateSeasonRatingTtl                    *int32
+	EnableCollaborateChat                         NamespaceEnableCollaborateChat
+	CollaborateChatNamespaceId                    *string
 	ChangeRatingScript                            *ScriptSetting
 	JoinNotification                              *NotificationSetting
 	LeaveNotification                             *NotificationSetting
@@ -136,6 +149,8 @@ func NewNamespace(
 		EnableCollaborateSeasonRating:                 options.EnableCollaborateSeasonRating,
 		CollaborateSeasonRatingNamespaceId:            options.CollaborateSeasonRatingNamespaceId,
 		CollaborateSeasonRatingTtl:                    options.CollaborateSeasonRatingTtl,
+		EnableCollaborateChat:                         options.EnableCollaborateChat,
+		CollaborateChatNamespaceId:                    options.CollaborateChatNamespaceId,
 		ChangeRatingScript:                            options.ChangeRatingScript,
 		JoinNotification:                              options.JoinNotification,
 		LeaveNotification:                             options.LeaveNotification,
@@ -193,6 +208,10 @@ func (p *Namespace) Properties() map[string]interface{} {
 	}
 	if p.CollaborateSeasonRatingTtl != nil {
 		properties["CollaborateSeasonRatingTtl"] = p.CollaborateSeasonRatingTtl
+	}
+	properties["EnableCollaborateChat"] = p.EnableCollaborateChat
+	if p.CollaborateChatNamespaceId != nil {
+		properties["CollaborateChatNamespaceId"] = p.CollaborateChatNamespaceId
 	}
 	if p.ChangeRatingScript != nil {
 		properties["ChangeRatingScript"] = p.ChangeRatingScript.Properties()
