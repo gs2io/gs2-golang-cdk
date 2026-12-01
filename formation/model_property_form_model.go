@@ -22,27 +22,84 @@ import (
 
 var _ = AcquireAction{}
 
+type PropertyFormModelEnableUniquePropertyId string
+
+const PropertyFormModelEnableUniquePropertyIdEnable = PropertyFormModelEnableUniquePropertyId("enable")
+const PropertyFormModelEnableUniquePropertyIdDisable = PropertyFormModelEnableUniquePropertyId("disable")
+
+func (p PropertyFormModelEnableUniquePropertyId) Pointer() *PropertyFormModelEnableUniquePropertyId {
+	return &p
+}
+
 type PropertyFormModel struct {
-	Name     string
-	Metadata *string
-	Slots    []SlotModel
+	Name                   string
+	Metadata               *string
+	Slots                  []SlotModel
+	EnableUniquePropertyId PropertyFormModelEnableUniquePropertyId
+	UniquePropertyIdRegex  *string
 }
 
 type PropertyFormModelOptions struct {
-	Metadata *string
+	Metadata              *string
+	UniquePropertyIdRegex *string
 }
 
 func NewPropertyFormModel(
 	name string,
 	slots []SlotModel,
+	enableUniquePropertyId PropertyFormModelEnableUniquePropertyId,
 	options PropertyFormModelOptions,
 ) PropertyFormModel {
 	_data := PropertyFormModel{
-		Name:     name,
-		Slots:    slots,
-		Metadata: options.Metadata,
+		Name:                   name,
+		Slots:                  slots,
+		EnableUniquePropertyId: enableUniquePropertyId,
+		Metadata:               options.Metadata,
+		UniquePropertyIdRegex:  options.UniquePropertyIdRegex,
 	}
 	return _data
+}
+
+type PropertyFormModelEnableUniquePropertyIdIsEnableOptions struct {
+	Metadata              *string
+	UniquePropertyIdRegex *string
+}
+
+func NewPropertyFormModelEnableUniquePropertyIdIsEnable(
+	name string,
+	slots []SlotModel,
+	options PropertyFormModelEnableUniquePropertyIdIsEnableOptions,
+) PropertyFormModel {
+	return NewPropertyFormModel(
+		name,
+		slots,
+		PropertyFormModelEnableUniquePropertyIdEnable,
+		PropertyFormModelOptions{
+			Metadata:              options.Metadata,
+			UniquePropertyIdRegex: options.UniquePropertyIdRegex,
+		},
+	)
+}
+
+type PropertyFormModelEnableUniquePropertyIdIsDisableOptions struct {
+	Metadata              *string
+	UniquePropertyIdRegex *string
+}
+
+func NewPropertyFormModelEnableUniquePropertyIdIsDisable(
+	name string,
+	slots []SlotModel,
+	options PropertyFormModelEnableUniquePropertyIdIsDisableOptions,
+) PropertyFormModel {
+	return NewPropertyFormModel(
+		name,
+		slots,
+		PropertyFormModelEnableUniquePropertyIdDisable,
+		PropertyFormModelOptions{
+			Metadata:              options.Metadata,
+			UniquePropertyIdRegex: options.UniquePropertyIdRegex,
+		},
+	)
 }
 
 func (p *PropertyFormModel) Properties() map[string]interface{} {
@@ -57,6 +114,10 @@ func (p *PropertyFormModel) Properties() map[string]interface{} {
 			values[i] = element.Properties()
 		}
 		properties["Slots"] = values
+	}
+	properties["EnableUniquePropertyId"] = p.EnableUniquePropertyId
+	if p.UniquePropertyIdRegex != nil {
+		properties["UniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	return properties
 }

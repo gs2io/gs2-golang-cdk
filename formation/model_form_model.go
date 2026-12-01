@@ -22,27 +22,84 @@ import (
 
 var _ = AcquireAction{}
 
+type FormModelEnableUniquePropertyId string
+
+const FormModelEnableUniquePropertyIdEnable = FormModelEnableUniquePropertyId("enable")
+const FormModelEnableUniquePropertyIdDisable = FormModelEnableUniquePropertyId("disable")
+
+func (p FormModelEnableUniquePropertyId) Pointer() *FormModelEnableUniquePropertyId {
+	return &p
+}
+
 type FormModel struct {
-	Name     string
-	Metadata *string
-	Slots    []SlotModel
+	Name                   string
+	Metadata               *string
+	Slots                  []SlotModel
+	EnableUniquePropertyId FormModelEnableUniquePropertyId
+	UniquePropertyIdRegex  *string
 }
 
 type FormModelOptions struct {
-	Metadata *string
+	Metadata              *string
+	UniquePropertyIdRegex *string
 }
 
 func NewFormModel(
 	name string,
 	slots []SlotModel,
+	enableUniquePropertyId FormModelEnableUniquePropertyId,
 	options FormModelOptions,
 ) FormModel {
 	_data := FormModel{
-		Name:     name,
-		Slots:    slots,
-		Metadata: options.Metadata,
+		Name:                   name,
+		Slots:                  slots,
+		EnableUniquePropertyId: enableUniquePropertyId,
+		Metadata:               options.Metadata,
+		UniquePropertyIdRegex:  options.UniquePropertyIdRegex,
 	}
 	return _data
+}
+
+type FormModelEnableUniquePropertyIdIsEnableOptions struct {
+	Metadata              *string
+	UniquePropertyIdRegex *string
+}
+
+func NewFormModelEnableUniquePropertyIdIsEnable(
+	name string,
+	slots []SlotModel,
+	options FormModelEnableUniquePropertyIdIsEnableOptions,
+) FormModel {
+	return NewFormModel(
+		name,
+		slots,
+		FormModelEnableUniquePropertyIdEnable,
+		FormModelOptions{
+			Metadata:              options.Metadata,
+			UniquePropertyIdRegex: options.UniquePropertyIdRegex,
+		},
+	)
+}
+
+type FormModelEnableUniquePropertyIdIsDisableOptions struct {
+	Metadata              *string
+	UniquePropertyIdRegex *string
+}
+
+func NewFormModelEnableUniquePropertyIdIsDisable(
+	name string,
+	slots []SlotModel,
+	options FormModelEnableUniquePropertyIdIsDisableOptions,
+) FormModel {
+	return NewFormModel(
+		name,
+		slots,
+		FormModelEnableUniquePropertyIdDisable,
+		FormModelOptions{
+			Metadata:              options.Metadata,
+			UniquePropertyIdRegex: options.UniquePropertyIdRegex,
+		},
+	)
 }
 
 func (p *FormModel) Properties() map[string]interface{} {
@@ -57,6 +114,10 @@ func (p *FormModel) Properties() map[string]interface{} {
 			values[i] = element.Properties()
 		}
 		properties["Slots"] = values
+	}
+	properties["EnableUniquePropertyId"] = p.EnableUniquePropertyId
+	if p.UniquePropertyIdRegex != nil {
+		properties["UniquePropertyIdRegex"] = p.UniquePropertyIdRegex
 	}
 	return properties
 }
