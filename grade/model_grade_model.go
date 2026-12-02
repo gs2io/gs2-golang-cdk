@@ -23,18 +23,20 @@ import (
 var _ = AcquireAction{}
 
 type GradeModel struct {
-	Name               string
-	Metadata           *string
-	DefaultGrades      []DefaultGradeModel
-	ExperienceModelId  string
-	GradeEntries       []GradeEntryModel
-	AcquireActionRates []AcquireActionRate
+	Name                    string
+	Metadata                *string
+	DefaultGrades           []DefaultGradeModel
+	ExperienceModelId       string
+	AcquireExperienceSuffix *string
+	GradeEntries            []GradeEntryModel
+	AcquireActionRates      []AcquireActionRate
 }
 
 type GradeModelOptions struct {
-	Metadata           *string
-	DefaultGrades      []DefaultGradeModel
-	AcquireActionRates []AcquireActionRate
+	Metadata                *string
+	DefaultGrades           []DefaultGradeModel
+	AcquireExperienceSuffix *string
+	AcquireActionRates      []AcquireActionRate
 }
 
 func NewGradeModel(
@@ -44,12 +46,13 @@ func NewGradeModel(
 	options GradeModelOptions,
 ) GradeModel {
 	_data := GradeModel{
-		Name:               name,
-		ExperienceModelId:  experienceModelId,
-		GradeEntries:       gradeEntries,
-		Metadata:           options.Metadata,
-		DefaultGrades:      options.DefaultGrades,
-		AcquireActionRates: options.AcquireActionRates,
+		Name:                    name,
+		ExperienceModelId:       experienceModelId,
+		GradeEntries:            gradeEntries,
+		Metadata:                options.Metadata,
+		DefaultGrades:           options.DefaultGrades,
+		AcquireExperienceSuffix: options.AcquireExperienceSuffix,
+		AcquireActionRates:      options.AcquireActionRates,
 	}
 	return _data
 }
@@ -68,6 +71,9 @@ func (p *GradeModel) Properties() map[string]interface{} {
 		properties["DefaultGrades"] = values
 	}
 	properties["ExperienceModelId"] = p.ExperienceModelId
+	if p.AcquireExperienceSuffix != nil {
+		properties["AcquireExperienceSuffix"] = p.AcquireExperienceSuffix
+	}
 	{
 		values := make([]map[string]interface{}, len(p.GradeEntries))
 		for i, element := range p.GradeEntries {
