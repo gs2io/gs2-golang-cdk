@@ -29,11 +29,13 @@ type ExperienceModel struct {
 	DefaultRankCap     int64
 	MaxRankCap         int64
 	RankThreshold      Threshold
+	LevelSync          *LevelSyncSetting
 	AcquireActionRates []AcquireActionRate
 }
 
 type ExperienceModelOptions struct {
 	Metadata           *string
+	LevelSync          *LevelSyncSetting
 	AcquireActionRates []AcquireActionRate
 }
 
@@ -52,6 +54,7 @@ func NewExperienceModel(
 		MaxRankCap:         maxRankCap,
 		RankThreshold:      rankThreshold,
 		Metadata:           options.Metadata,
+		LevelSync:          options.LevelSync,
 		AcquireActionRates: options.AcquireActionRates,
 	}
 	return _data
@@ -67,6 +70,9 @@ func (p *ExperienceModel) Properties() map[string]interface{} {
 	properties["DefaultRankCap"] = p.DefaultRankCap
 	properties["MaxRankCap"] = p.MaxRankCap
 	properties["RankThreshold"] = p.RankThreshold.Properties()
+	if p.LevelSync != nil {
+		properties["LevelSync"] = p.LevelSync.Properties()
+	}
 	{
 		values := make([]map[string]interface{}, len(p.AcquireActionRates))
 		for i, element := range p.AcquireActionRates {

@@ -29,6 +29,7 @@ func VerifyRankByUserId(
 	propertyId string,
 	rankValue *int64,
 	multiplyValueSpecifyingQuantity *bool,
+	useEffectiveRank *bool,
 ) VerifyAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -42,6 +43,9 @@ func VerifyRankByUserId(
 	}
 	if multiplyValueSpecifyingQuantity != nil {
 		properties["multiplyValueSpecifyingQuantity"] = multiplyValueSpecifyingQuantity
+	}
+	if useEffectiveRank != nil {
+		properties["useEffectiveRank"] = useEffectiveRank
 	}
 	return VerifyAction{
 		Action:  "Gs2Experience:VerifyRankByUserId",
@@ -205,6 +209,7 @@ func MultiplyAcquireActionsByUserId(
 	rateName string,
 	acquireActions *[]AcquireAction,
 	baseRate *float32,
+	useEffectiveRank *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -219,8 +224,62 @@ func MultiplyAcquireActionsByUserId(
 	if baseRate != nil {
 		properties["baseRate"] = baseRate
 	}
+	if useEffectiveRank != nil {
+		properties["useEffectiveRank"] = useEffectiveRank
+	}
 	return AcquireAction{
 		Action:  "Gs2Experience:MultiplyAcquireActionsByUserId",
+		Request: properties,
+	}
+}
+
+func SubLevelSyncCapacityByUserId(
+	namespaceName string,
+	experienceName string,
+	capacity int32,
+) ConsumeAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["experienceName"] = experienceName
+	properties["capacity"] = capacity
+	return ConsumeAction{
+		Action:  "Gs2Experience:SubLevelSyncCapacityByUserId",
+		Request: properties,
+	}
+}
+
+func AddLevelSyncCapacityByUserId(
+	namespaceName string,
+	experienceName string,
+	capacity int32,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["experienceName"] = experienceName
+	properties["capacity"] = capacity
+	return AcquireAction{
+		Action:  "Gs2Experience:AddLevelSyncCapacityByUserId",
+		Request: properties,
+	}
+}
+
+func SetLevelSyncCapacityByUserId(
+	namespaceName string,
+	experienceName string,
+	capacity int32,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["experienceName"] = experienceName
+	properties["capacity"] = capacity
+	return AcquireAction{
+		Action:  "Gs2Experience:SetLevelSyncCapacityByUserId",
 		Request: properties,
 	}
 }
