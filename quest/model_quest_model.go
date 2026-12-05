@@ -22,6 +22,15 @@ import (
 
 var _ = AcquireAction{}
 
+type QuestModelFailedAcquireActionsMode string
+
+const QuestModelFailedAcquireActionsModeFixed = QuestModelFailedAcquireActionsMode("fixed")
+const QuestModelFailedAcquireActionsModeRevert = QuestModelFailedAcquireActionsMode("revert")
+
+func (p QuestModelFailedAcquireActionsMode) Pointer() *QuestModelFailedAcquireActionsMode {
+	return &p
+}
+
 type QuestModel struct {
 	Name                        string
 	Metadata                    *string
@@ -30,6 +39,7 @@ type QuestModel struct {
 	FirstCompleteAcquireActions []AcquireAction
 	VerifyActions               []VerifyAction
 	ConsumeActions              []ConsumeAction
+	FailedAcquireActionsMode    QuestModelFailedAcquireActionsMode
 	FailedAcquireActions        []AcquireAction
 	PremiseQuestNames           []string
 }
@@ -47,11 +57,13 @@ type QuestModelOptions struct {
 func NewQuestModel(
 	name string,
 	contents []Contents,
+	failedAcquireActionsMode QuestModelFailedAcquireActionsMode,
 	options QuestModelOptions,
 ) QuestModel {
 	_data := QuestModel{
 		Name:                        name,
 		Contents:                    contents,
+		FailedAcquireActionsMode:    failedAcquireActionsMode,
 		Metadata:                    options.Metadata,
 		ChallengePeriodEventId:      options.ChallengePeriodEventId,
 		FirstCompleteAcquireActions: options.FirstCompleteAcquireActions,
@@ -61,6 +73,68 @@ func NewQuestModel(
 		PremiseQuestNames:           options.PremiseQuestNames,
 	}
 	return _data
+}
+
+type QuestModelFailedAcquireActionsModeIsFixedOptions struct {
+	Metadata                    *string
+	ChallengePeriodEventId      *string
+	FirstCompleteAcquireActions []AcquireAction
+	VerifyActions               []VerifyAction
+	ConsumeActions              []ConsumeAction
+	FailedAcquireActions        []AcquireAction
+	PremiseQuestNames           []string
+}
+
+func NewQuestModelFailedAcquireActionsModeIsFixed(
+	name string,
+	contents []Contents,
+	options QuestModelFailedAcquireActionsModeIsFixedOptions,
+) QuestModel {
+	return NewQuestModel(
+		name,
+		contents,
+		QuestModelFailedAcquireActionsModeFixed,
+		QuestModelOptions{
+			Metadata:                    options.Metadata,
+			ChallengePeriodEventId:      options.ChallengePeriodEventId,
+			FirstCompleteAcquireActions: options.FirstCompleteAcquireActions,
+			VerifyActions:               options.VerifyActions,
+			ConsumeActions:              options.ConsumeActions,
+			FailedAcquireActions:        options.FailedAcquireActions,
+			PremiseQuestNames:           options.PremiseQuestNames,
+		},
+	)
+}
+
+type QuestModelFailedAcquireActionsModeIsRevertOptions struct {
+	Metadata                    *string
+	ChallengePeriodEventId      *string
+	FirstCompleteAcquireActions []AcquireAction
+	VerifyActions               []VerifyAction
+	ConsumeActions              []ConsumeAction
+	FailedAcquireActions        []AcquireAction
+	PremiseQuestNames           []string
+}
+
+func NewQuestModelFailedAcquireActionsModeIsRevert(
+	name string,
+	contents []Contents,
+	options QuestModelFailedAcquireActionsModeIsRevertOptions,
+) QuestModel {
+	return NewQuestModel(
+		name,
+		contents,
+		QuestModelFailedAcquireActionsModeRevert,
+		QuestModelOptions{
+			Metadata:                    options.Metadata,
+			ChallengePeriodEventId:      options.ChallengePeriodEventId,
+			FirstCompleteAcquireActions: options.FirstCompleteAcquireActions,
+			VerifyActions:               options.VerifyActions,
+			ConsumeActions:              options.ConsumeActions,
+			FailedAcquireActions:        options.FailedAcquireActions,
+			PremiseQuestNames:           options.PremiseQuestNames,
+		},
+	)
 }
 
 func (p *QuestModel) Properties() map[string]interface{} {
@@ -100,6 +174,7 @@ func (p *QuestModel) Properties() map[string]interface{} {
 		}
 		properties["ConsumeActions"] = values
 	}
+	properties["FailedAcquireActionsMode"] = p.FailedAcquireActionsMode
 	{
 		values := make([]map[string]interface{}, len(p.FailedAcquireActions))
 		for i, element := range p.FailedAcquireActions {

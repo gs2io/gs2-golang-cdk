@@ -48,12 +48,14 @@ func (p *NamespaceRef) CreateAwait(
 	rateName string,
 	count *int32,
 	config *[]Config,
+	revertAcquireActions *[]AcquireAction,
 ) AcquireAction {
 	return CreateAwaitByUserId(
 		p.NamespaceName,
 		rateName,
 		count,
 		config,
+		revertAcquireActions,
 	)
 }
 

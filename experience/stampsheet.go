@@ -83,6 +83,7 @@ func SubExperienceByUserId(
 	experienceName string,
 	propertyId string,
 	experienceValue *int64,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -92,6 +93,9 @@ func SubExperienceByUserId(
 	properties["propertyId"] = propertyId
 	if experienceValue != nil {
 		properties["experienceValue"] = experienceValue
+	}
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
 	}
 	return ConsumeAction{
 		Action:  "Gs2Experience:SubExperienceByUserId",
@@ -124,6 +128,7 @@ func AddExperienceByUserId(
 	propertyId string,
 	experienceValue *int64,
 	truncateExperienceWhenRankUp *bool,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -136,6 +141,9 @@ func AddExperienceByUserId(
 	}
 	if truncateExperienceWhenRankUp != nil {
 		properties["truncateExperienceWhenRankUp"] = truncateExperienceWhenRankUp
+	}
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
 	}
 	return AcquireAction{
 		Action:  "Gs2Experience:AddExperienceByUserId",

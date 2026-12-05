@@ -96,6 +96,23 @@ func RevertReceiveByUserId(
 	}
 }
 
+func BatchRevertReceiveByUserId(
+	namespaceName string,
+	missionGroupName string,
+	missionTaskNames []string,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["missionGroupName"] = missionGroupName
+	properties["missionTaskNames"] = missionTaskNames
+	return AcquireAction{
+		Action:  "Gs2Mission:BatchRevertReceiveByUserId",
+		Request: properties,
+	}
+}
+
 func VerifyCounterValueByUserId(
 	namespaceName string,
 	counterName string,

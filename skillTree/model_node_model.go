@@ -27,31 +27,25 @@ type NodeModel struct {
 	Metadata              *string
 	ReleaseVerifyActions  []VerifyAction
 	ReleaseConsumeActions []ConsumeAction
-	ReturnAcquireActions  []AcquireAction
-	RestrainReturnRate    float32
 	PremiseNodeNames      []string
 }
 
 type NodeModelOptions struct {
 	Metadata             *string
 	ReleaseVerifyActions []VerifyAction
-	ReturnAcquireActions []AcquireAction
 	PremiseNodeNames     []string
 }
 
 func NewNodeModel(
 	name string,
 	releaseConsumeActions []ConsumeAction,
-	restrainReturnRate float32,
 	options NodeModelOptions,
 ) NodeModel {
 	_data := NodeModel{
 		Name:                  name,
 		ReleaseConsumeActions: releaseConsumeActions,
-		RestrainReturnRate:    restrainReturnRate,
 		Metadata:              options.Metadata,
 		ReleaseVerifyActions:  options.ReleaseVerifyActions,
-		ReturnAcquireActions:  options.ReturnAcquireActions,
 		PremiseNodeNames:      options.PremiseNodeNames,
 	}
 	return _data
@@ -77,14 +71,6 @@ func (p *NodeModel) Properties() map[string]interface{} {
 		}
 		properties["ReleaseConsumeActions"] = values
 	}
-	{
-		values := make([]map[string]interface{}, len(p.ReturnAcquireActions))
-		for i, element := range p.ReturnAcquireActions {
-			values[i] = element.Properties()
-		}
-		properties["ReturnAcquireActions"] = values
-	}
-	properties["RestrainReturnRate"] = p.RestrainReturnRate
 	properties["PremiseNodeNames"] = p.PremiseNodeNames
 	return properties
 }

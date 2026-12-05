@@ -27,6 +27,18 @@ type ClusterRankingModelRef struct {
 	RankingName   string
 }
 
+func (p *ClusterRankingModelRef) DeleteClusterRankingReceivedReward(
+	clusterName string,
+	season int64,
+) AcquireAction {
+	return DeleteClusterRankingReceivedRewardByUserId(
+		p.NamespaceName,
+		p.RankingName,
+		clusterName,
+		season,
+	)
+}
+
 func (p *ClusterRankingModelRef) CreateClusterRankingReceivedReward(
 	clusterName string,
 	season *int64,

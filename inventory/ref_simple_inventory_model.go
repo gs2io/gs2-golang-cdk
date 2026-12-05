@@ -39,11 +39,13 @@ func (p *SimpleInventoryModelRef) SimpleItemModel(
 
 func (p *SimpleInventoryModelRef) AcquireSimpleItems(
 	acquireCounts []AcquireCount,
+	ignoreBuff *bool,
 ) AcquireAction {
 	return AcquireSimpleItemsByUserId(
 		p.NamespaceName,
 		p.InventoryName,
 		acquireCounts,
+		ignoreBuff,
 	)
 }
 
@@ -59,11 +61,13 @@ func (p *SimpleInventoryModelRef) SetSimpleItems(
 
 func (p *SimpleInventoryModelRef) ConsumeSimpleItems(
 	consumeCounts []ConsumeCount,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	return ConsumeSimpleItemsByUserId(
 		p.NamespaceName,
 		p.InventoryName,
 		consumeCounts,
+		ignoreBuff,
 	)
 }
 

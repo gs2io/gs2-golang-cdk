@@ -114,6 +114,7 @@ func ConsumeItemSetByUserId(
 	itemName string,
 	consumeCount int64,
 	itemSetName *string,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -124,6 +125,9 @@ func ConsumeItemSetByUserId(
 	properties["consumeCount"] = consumeCount
 	if itemSetName != nil {
 		properties["itemSetName"] = itemSetName
+	}
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
 	}
 	return ConsumeAction{
 		Action:  "Gs2Inventory:ConsumeItemSetByUserId",
@@ -139,6 +143,7 @@ func AcquireItemSetByUserId(
 	expiresAt *int64,
 	createNewItemSet *bool,
 	itemSetName *string,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -155,6 +160,9 @@ func AcquireItemSetByUserId(
 	}
 	if itemSetName != nil {
 		properties["itemSetName"] = itemSetName
+	}
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
 	}
 	return AcquireAction{
 		Action:  "Gs2Inventory:AcquireItemSetByUserId",
@@ -283,6 +291,7 @@ func ConsumeSimpleItemsByUserId(
 	namespaceName string,
 	inventoryName string,
 	consumeCounts []ConsumeCount,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -290,6 +299,9 @@ func ConsumeSimpleItemsByUserId(
 	properties["namespaceName"] = namespaceName
 	properties["inventoryName"] = inventoryName
 	properties["consumeCounts"] = consumeCounts
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return ConsumeAction{
 		Action:  "Gs2Inventory:ConsumeSimpleItemsByUserId",
 		Request: properties,
@@ -300,6 +312,7 @@ func AcquireSimpleItemsByUserId(
 	namespaceName string,
 	inventoryName string,
 	acquireCounts []AcquireCount,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -307,6 +320,9 @@ func AcquireSimpleItemsByUserId(
 	properties["namespaceName"] = namespaceName
 	properties["inventoryName"] = inventoryName
 	properties["acquireCounts"] = acquireCounts
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return AcquireAction{
 		Action:  "Gs2Inventory:AcquireSimpleItemsByUserId",
 		Request: properties,
@@ -360,6 +376,7 @@ func ConsumeBigItemByUserId(
 	inventoryName string,
 	itemName string,
 	consumeCount string,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -368,6 +385,9 @@ func ConsumeBigItemByUserId(
 	properties["inventoryName"] = inventoryName
 	properties["itemName"] = itemName
 	properties["consumeCount"] = consumeCount
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return ConsumeAction{
 		Action:  "Gs2Inventory:ConsumeBigItemByUserId",
 		Request: properties,
@@ -379,6 +399,7 @@ func AcquireBigItemByUserId(
 	inventoryName string,
 	itemName string,
 	acquireCount string,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -387,6 +408,9 @@ func AcquireBigItemByUserId(
 	properties["inventoryName"] = inventoryName
 	properties["itemName"] = itemName
 	properties["acquireCount"] = acquireCount
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return AcquireAction{
 		Action:  "Gs2Inventory:AcquireBigItemByUserId",
 		Request: properties,

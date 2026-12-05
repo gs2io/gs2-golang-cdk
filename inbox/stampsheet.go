@@ -82,3 +82,20 @@ func SendMessageByUserId(
 		Request: properties,
 	}
 }
+
+func CloseMessageByUserId(
+	namespaceName string,
+	messageName *string,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	if messageName != nil {
+		properties["messageName"] = messageName
+	}
+	return AcquireAction{
+		Action:  "Gs2Inbox:CloseMessageByUserId",
+		Request: properties,
+	}
+}

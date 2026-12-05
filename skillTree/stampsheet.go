@@ -41,19 +41,17 @@ func VerifyStatusByUserId(
 	}
 }
 
-func MarkRestrainByUserId(
+func MarkResetByUserId(
 	namespaceName string,
 	propertyId string,
-	nodeModelNames []string,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
 	}
 	properties["namespaceName"] = namespaceName
 	properties["propertyId"] = propertyId
-	properties["nodeModelNames"] = nodeModelNames
 	return ConsumeAction{
-		Action:  "Gs2SkillTree:MarkRestrainByUserId",
+		Action:  "Gs2SkillTree:MarkResetByUserId",
 		Request: properties,
 	}
 }
@@ -62,6 +60,7 @@ func MarkReleaseByUserId(
 	namespaceName string,
 	propertyId string,
 	nodeModelNames []string,
+	revertAcquireActions *[]AcquireAction,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -69,6 +68,9 @@ func MarkReleaseByUserId(
 	properties["namespaceName"] = namespaceName
 	properties["propertyId"] = propertyId
 	properties["nodeModelNames"] = nodeModelNames
+	if revertAcquireActions != nil {
+		properties["revertAcquireActions"] = revertAcquireActions
+	}
 	return AcquireAction{
 		Action:  "Gs2SkillTree:MarkReleaseByUserId",
 		Request: properties,

@@ -33,6 +33,7 @@ func (p *ItemModelRef) AcquireItemSet(
 	expiresAt *int64,
 	createNewItemSet *bool,
 	itemSetName *string,
+	ignoreBuff *bool,
 ) AcquireAction {
 	return AcquireItemSetByUserId(
 		p.NamespaceName,
@@ -42,6 +43,7 @@ func (p *ItemModelRef) AcquireItemSet(
 		expiresAt,
 		createNewItemSet,
 		itemSetName,
+		ignoreBuff,
 	)
 }
 
@@ -61,6 +63,7 @@ func (p *ItemModelRef) AddReferenceOf(
 func (p *ItemModelRef) ConsumeItemSet(
 	consumeCount int64,
 	itemSetName *string,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	return ConsumeItemSetByUserId(
 		p.NamespaceName,
@@ -68,6 +71,7 @@ func (p *ItemModelRef) ConsumeItemSet(
 		p.ItemName,
 		consumeCount,
 		itemSetName,
+		ignoreBuff,
 	)
 }
 

@@ -30,12 +30,14 @@ type BigItemModelRef struct {
 
 func (p *BigItemModelRef) AcquireBigItem(
 	acquireCount string,
+	ignoreBuff *bool,
 ) AcquireAction {
 	return AcquireBigItemByUserId(
 		p.NamespaceName,
 		p.InventoryName,
 		p.ItemName,
 		acquireCount,
+		ignoreBuff,
 	)
 }
 
@@ -52,12 +54,14 @@ func (p *BigItemModelRef) SetBigItem(
 
 func (p *BigItemModelRef) ConsumeBigItem(
 	consumeCount string,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	return ConsumeBigItemByUserId(
 		p.NamespaceName,
 		p.InventoryName,
 		p.ItemName,
 		consumeCount,
+		ignoreBuff,
 	)
 }
 

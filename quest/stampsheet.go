@@ -40,6 +40,7 @@ func CreateProgressByUserId(
 	questModelId string,
 	force *bool,
 	config *[]Config,
+	revertAcquireActions *[]AcquireAction,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -51,6 +52,9 @@ func CreateProgressByUserId(
 	}
 	if config != nil {
 		properties["config"] = config
+	}
+	if revertAcquireActions != nil {
+		properties["revertAcquireActions"] = revertAcquireActions
 	}
 	return AcquireAction{
 		Action:  "Gs2Quest:CreateProgressByUserId",

@@ -64,6 +64,8 @@ func TriggerByUserId(
 	triggerStrategy string,
 	ttl *int32,
 	eventId *string,
+	triggeredAt *int64,
+	expiresAt *int64,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -76,6 +78,12 @@ func TriggerByUserId(
 	}
 	if eventId != nil {
 		properties["eventId"] = eventId
+	}
+	if triggeredAt != nil {
+		properties["triggeredAt"] = triggeredAt
+	}
+	if expiresAt != nil {
+		properties["expiresAt"] = expiresAt
 	}
 	return AcquireAction{
 		Action:  "Gs2Schedule:TriggerByUserId",

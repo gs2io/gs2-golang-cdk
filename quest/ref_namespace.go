@@ -39,12 +39,14 @@ func (p *NamespaceRef) CreateProgress(
 	questModelId string,
 	force *bool,
 	config *[]Config,
+	revertAcquireActions *[]AcquireAction,
 ) AcquireAction {
 	return CreateProgressByUserId(
 		p.NamespaceName,
 		questModelId,
 		force,
 		config,
+		revertAcquireActions,
 	)
 }
 

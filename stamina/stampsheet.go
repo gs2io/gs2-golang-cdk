@@ -158,6 +158,7 @@ func ConsumeStaminaByUserId(
 	namespaceName string,
 	staminaName string,
 	consumeValue int32,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -165,6 +166,9 @@ func ConsumeStaminaByUserId(
 	properties["namespaceName"] = namespaceName
 	properties["staminaName"] = staminaName
 	properties["consumeValue"] = consumeValue
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return ConsumeAction{
 		Action:  "Gs2Stamina:ConsumeStaminaByUserId",
 		Request: properties,
@@ -175,6 +179,7 @@ func RecoverStaminaByUserId(
 	namespaceName string,
 	staminaName string,
 	recoverValue int32,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -182,6 +187,9 @@ func RecoverStaminaByUserId(
 	properties["namespaceName"] = namespaceName
 	properties["staminaName"] = staminaName
 	properties["recoverValue"] = recoverValue
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return AcquireAction{
 		Action:  "Gs2Stamina:RecoverStaminaByUserId",
 		Request: properties,

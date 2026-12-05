@@ -68,6 +68,23 @@ func CreateGlobalRankingReceivedRewardByUserId(
 	}
 }
 
+func DeleteGlobalRankingReceivedRewardByUserId(
+	namespaceName string,
+	rankingName string,
+	season int64,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["rankingName"] = rankingName
+	properties["season"] = season
+	return AcquireAction{
+		Action:  "Gs2Ranking2:DeleteGlobalRankingReceivedRewardByUserId",
+		Request: properties,
+	}
+}
+
 func VerifyClusterRankingScoreByUserId(
 	namespaceName string,
 	rankingName string,
@@ -114,6 +131,25 @@ func CreateClusterRankingReceivedRewardByUserId(
 	}
 	return ConsumeAction{
 		Action:  "Gs2Ranking2:CreateClusterRankingReceivedRewardByUserId",
+		Request: properties,
+	}
+}
+
+func DeleteClusterRankingReceivedRewardByUserId(
+	namespaceName string,
+	rankingName string,
+	clusterName string,
+	season int64,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["rankingName"] = rankingName
+	properties["clusterName"] = clusterName
+	properties["season"] = season
+	return AcquireAction{
+		Action:  "Gs2Ranking2:DeleteClusterRankingReceivedRewardByUserId",
 		Request: properties,
 	}
 }

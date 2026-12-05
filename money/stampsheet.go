@@ -27,6 +27,7 @@ func WithdrawByUserId(
 	slot int32,
 	count int32,
 	paidOnly *bool,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -36,6 +37,9 @@ func WithdrawByUserId(
 	properties["count"] = count
 	if paidOnly != nil {
 		properties["paidOnly"] = paidOnly
+	}
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
 	}
 	return ConsumeAction{
 		Action:  "Gs2Money:WithdrawByUserId",
@@ -48,6 +52,7 @@ func DepositByUserId(
 	slot int32,
 	price float32,
 	count int32,
+	ignoreBuff *bool,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -56,6 +61,9 @@ func DepositByUserId(
 	properties["slot"] = slot
 	properties["price"] = price
 	properties["count"] = count
+	if ignoreBuff != nil {
+		properties["ignoreBuff"] = ignoreBuff
+	}
 	return AcquireAction{
 		Action:  "Gs2Money:DepositByUserId",
 		Request: properties,

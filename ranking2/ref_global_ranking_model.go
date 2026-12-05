@@ -27,6 +27,16 @@ type GlobalRankingModelRef struct {
 	RankingName   string
 }
 
+func (p *GlobalRankingModelRef) DeleteGlobalRankingReceivedReward(
+	season int64,
+) AcquireAction {
+	return DeleteGlobalRankingReceivedRewardByUserId(
+		p.NamespaceName,
+		p.RankingName,
+		season,
+	)
+}
+
 func (p *GlobalRankingModelRef) CreateGlobalRankingReceivedReward(
 	season *int64,
 ) ConsumeAction {

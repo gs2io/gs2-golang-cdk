@@ -31,22 +31,36 @@ func (p RateModelTimingType) Pointer() *RateModelTimingType {
 	return &p
 }
 
+type RateModelCancelMode string
+
+const RateModelCancelModeDisabled = RateModelCancelMode("disabled")
+const RateModelCancelModeFixed = RateModelCancelMode("fixed")
+const RateModelCancelModeRevert = RateModelCancelMode("revert")
+
+func (p RateModelCancelMode) Pointer() *RateModelCancelMode {
+	return &p
+}
+
 type RateModel struct {
-	Name           string
-	Metadata       *string
-	VerifyActions  []VerifyAction
-	ConsumeActions []ConsumeAction
-	TimingType     RateModelTimingType
-	LockTime       *int32
-	AcquireActions []AcquireAction
+	Name                 string
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	TimingType           RateModelTimingType
+	LockTime             *int32
+	AcquireActions       []AcquireAction
+	CancelMode           *RateModelCancelMode
+	CancelAcquireActions []AcquireAction
 }
 
 type RateModelOptions struct {
-	Metadata       *string
-	VerifyActions  []VerifyAction
-	ConsumeActions []ConsumeAction
-	LockTime       *int32
-	AcquireActions []AcquireAction
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	LockTime             *int32
+	AcquireActions       []AcquireAction
+	CancelMode           *RateModelCancelMode
+	CancelAcquireActions []AcquireAction
 }
 
 func NewRateModel(
@@ -55,22 +69,25 @@ func NewRateModel(
 	options RateModelOptions,
 ) RateModel {
 	_data := RateModel{
-		Name:           name,
-		TimingType:     timingType,
-		Metadata:       options.Metadata,
-		VerifyActions:  options.VerifyActions,
-		ConsumeActions: options.ConsumeActions,
-		LockTime:       options.LockTime,
-		AcquireActions: options.AcquireActions,
+		Name:                 name,
+		TimingType:           timingType,
+		Metadata:             options.Metadata,
+		VerifyActions:        options.VerifyActions,
+		ConsumeActions:       options.ConsumeActions,
+		LockTime:             options.LockTime,
+		AcquireActions:       options.AcquireActions,
+		CancelMode:           options.CancelMode,
+		CancelAcquireActions: options.CancelAcquireActions,
 	}
 	return _data
 }
 
 type RateModelTimingTypeIsImmediateOptions struct {
-	Metadata       *string
-	VerifyActions  []VerifyAction
-	ConsumeActions []ConsumeAction
-	AcquireActions []AcquireAction
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	AcquireActions       []AcquireAction
+	CancelAcquireActions []AcquireAction
 }
 
 func NewRateModelTimingTypeIsImmediate(
@@ -81,35 +98,130 @@ func NewRateModelTimingTypeIsImmediate(
 		name,
 		RateModelTimingTypeImmediate,
 		RateModelOptions{
-			Metadata:       options.Metadata,
-			VerifyActions:  options.VerifyActions,
-			ConsumeActions: options.ConsumeActions,
-			AcquireActions: options.AcquireActions,
+			Metadata:             options.Metadata,
+			VerifyActions:        options.VerifyActions,
+			ConsumeActions:       options.ConsumeActions,
+			AcquireActions:       options.AcquireActions,
+			CancelAcquireActions: options.CancelAcquireActions,
 		},
 	)
 }
 
 type RateModelTimingTypeIsAwaitOptions struct {
-	Metadata       *string
-	VerifyActions  []VerifyAction
-	ConsumeActions []ConsumeAction
-	AcquireActions []AcquireAction
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	AcquireActions       []AcquireAction
+	CancelAcquireActions []AcquireAction
 }
 
 func NewRateModelTimingTypeIsAwait(
 	name string,
 	lockTime int32,
+	cancelMode RateModelCancelMode,
 	options RateModelTimingTypeIsAwaitOptions,
 ) RateModel {
 	return NewRateModel(
 		name,
 		RateModelTimingTypeAwait,
 		RateModelOptions{
+			Metadata:             options.Metadata,
+			VerifyActions:        options.VerifyActions,
+			ConsumeActions:       options.ConsumeActions,
+			LockTime:             &lockTime,
+			AcquireActions:       options.AcquireActions,
+			CancelMode:           &cancelMode,
+			CancelAcquireActions: options.CancelAcquireActions,
+		},
+	)
+}
+
+type RateModelCancelModeIsDisabledOptions struct {
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	AcquireActions       []AcquireAction
+	CancelAcquireActions []AcquireAction
+}
+
+func NewRateModelCancelModeIsDisabled(
+	name string,
+	timingType RateModelTimingType,
+	options RateModelCancelModeIsDisabledOptions,
+) RateModel {
+	return NewRateModel(
+		name,
+		timingType,
+		RateModelOptions{
 			Metadata:       options.Metadata,
 			VerifyActions:  options.VerifyActions,
 			ConsumeActions: options.ConsumeActions,
-			LockTime:       &lockTime,
 			AcquireActions: options.AcquireActions,
+			CancelMode: func() *RateModelCancelMode {
+				v := RateModelCancelModeDisabled
+				return &v
+			}(),
+			CancelAcquireActions: options.CancelAcquireActions,
+		},
+	)
+}
+
+type RateModelCancelModeIsFixedOptions struct {
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	AcquireActions       []AcquireAction
+	CancelAcquireActions []AcquireAction
+}
+
+func NewRateModelCancelModeIsFixed(
+	name string,
+	timingType RateModelTimingType,
+	options RateModelCancelModeIsFixedOptions,
+) RateModel {
+	return NewRateModel(
+		name,
+		timingType,
+		RateModelOptions{
+			Metadata:       options.Metadata,
+			VerifyActions:  options.VerifyActions,
+			ConsumeActions: options.ConsumeActions,
+			AcquireActions: options.AcquireActions,
+			CancelMode: func() *RateModelCancelMode {
+				v := RateModelCancelModeFixed
+				return &v
+			}(),
+			CancelAcquireActions: options.CancelAcquireActions,
+		},
+	)
+}
+
+type RateModelCancelModeIsRevertOptions struct {
+	Metadata             *string
+	VerifyActions        []VerifyAction
+	ConsumeActions       []ConsumeAction
+	AcquireActions       []AcquireAction
+	CancelAcquireActions []AcquireAction
+}
+
+func NewRateModelCancelModeIsRevert(
+	name string,
+	timingType RateModelTimingType,
+	options RateModelCancelModeIsRevertOptions,
+) RateModel {
+	return NewRateModel(
+		name,
+		timingType,
+		RateModelOptions{
+			Metadata:       options.Metadata,
+			VerifyActions:  options.VerifyActions,
+			ConsumeActions: options.ConsumeActions,
+			AcquireActions: options.AcquireActions,
+			CancelMode: func() *RateModelCancelMode {
+				v := RateModelCancelModeRevert
+				return &v
+			}(),
+			CancelAcquireActions: options.CancelAcquireActions,
 		},
 	)
 }
@@ -144,6 +256,16 @@ func (p *RateModel) Properties() map[string]interface{} {
 			values[i] = element.Properties()
 		}
 		properties["AcquireActions"] = values
+	}
+	if p.CancelMode != nil {
+		properties["CancelMode"] = p.CancelMode
+	}
+	{
+		values := make([]map[string]interface{}, len(p.CancelAcquireActions))
+		for i, element := range p.CancelAcquireActions {
+			values[i] = element.Properties()
+		}
+		properties["CancelAcquireActions"] = values
 	}
 	return properties
 }

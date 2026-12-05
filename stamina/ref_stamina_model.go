@@ -29,11 +29,13 @@ type StaminaModelRef struct {
 
 func (p *StaminaModelRef) RecoverStamina(
 	recoverValue int32,
+	ignoreBuff *bool,
 ) AcquireAction {
 	return RecoverStaminaByUserId(
 		p.NamespaceName,
 		p.StaminaName,
 		recoverValue,
+		ignoreBuff,
 	)
 }
 
@@ -89,11 +91,13 @@ func (p *StaminaModelRef) DecreaseMaxValue(
 
 func (p *StaminaModelRef) ConsumeStamina(
 	consumeValue int32,
+	ignoreBuff *bool,
 ) ConsumeAction {
 	return ConsumeStaminaByUserId(
 		p.NamespaceName,
 		p.StaminaName,
 		consumeValue,
+		ignoreBuff,
 	)
 }
 

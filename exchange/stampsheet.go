@@ -86,6 +86,7 @@ func CreateAwaitByUserId(
 	rateName string,
 	count *int32,
 	config *[]Config,
+	revertAcquireActions *[]AcquireAction,
 ) AcquireAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
@@ -97,6 +98,9 @@ func CreateAwaitByUserId(
 	}
 	if config != nil {
 		properties["config"] = config
+	}
+	if revertAcquireActions != nil {
+		properties["revertAcquireActions"] = revertAcquireActions
 	}
 	return AcquireAction{
 		Action:  "Gs2Exchange:CreateAwaitByUserId",
