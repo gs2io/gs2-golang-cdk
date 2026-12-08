@@ -32,6 +32,7 @@ type Namespace struct {
 	TransactionSettingV2  *TransactionSettingV2
 	AllowCreateRoom       bool
 	MessageLifeTimeDays   int32
+	EnableBackendPostBan  bool
 	PostMessageScript     *ScriptSetting
 	CreateRoomScript      *ScriptSetting
 	DeleteRoomScript      *ScriptSetting
@@ -48,6 +49,7 @@ type NamespaceOptions struct {
 	TransactionSettingV2  *TransactionSettingV2
 	AllowCreateRoom       bool
 	MessageLifeTimeDays   int32
+	EnableBackendPostBan  bool
 	PostMessageScript     *ScriptSetting
 	CreateRoomScript      *ScriptSetting
 	DeleteRoomScript      *ScriptSetting
@@ -70,6 +72,7 @@ func NewNamespace(
 		TransactionSettingV2:  options.TransactionSettingV2,
 		AllowCreateRoom:       options.AllowCreateRoom,
 		MessageLifeTimeDays:   options.MessageLifeTimeDays,
+		EnableBackendPostBan:  options.EnableBackendPostBan,
 		PostMessageScript:     options.PostMessageScript,
 		CreateRoomScript:      options.CreateRoomScript,
 		DeleteRoomScript:      options.DeleteRoomScript,
@@ -105,6 +108,7 @@ func (p *Namespace) Properties() map[string]interface{} {
 	}
 	properties["AllowCreateRoom"] = p.AllowCreateRoom
 	properties["MessageLifeTimeDays"] = p.MessageLifeTimeDays
+	properties["EnableBackendPostBan"] = p.EnableBackendPostBan
 	if p.PostMessageScript != nil {
 		properties["PostMessageScript"] = p.PostMessageScript.Properties()
 	}
