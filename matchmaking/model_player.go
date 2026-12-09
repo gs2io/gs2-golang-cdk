@@ -23,16 +23,18 @@ import (
 var _ = AcquireAction{}
 
 type Player struct {
-	UserId      string
-	Attributes  []Attribute
-	RoleName    string
-	DenyUserIds []string
-	CreatedAt   int64
+	UserId          string
+	Attributes      []Attribute
+	RoleName        string
+	DenyUserIds     []string
+	BlackListHashes *string
+	CreatedAt       int64
 }
 
 type PlayerOptions struct {
-	Attributes  []Attribute
-	DenyUserIds []string
+	Attributes      []Attribute
+	DenyUserIds     []string
+	BlackListHashes *string
 }
 
 func NewPlayer(
@@ -42,11 +44,12 @@ func NewPlayer(
 	options PlayerOptions,
 ) Player {
 	_data := Player{
-		UserId:      userId,
-		RoleName:    roleName,
-		CreatedAt:   createdAt,
-		Attributes:  options.Attributes,
-		DenyUserIds: options.DenyUserIds,
+		UserId:          userId,
+		RoleName:        roleName,
+		CreatedAt:       createdAt,
+		Attributes:      options.Attributes,
+		DenyUserIds:     options.DenyUserIds,
+		BlackListHashes: options.BlackListHashes,
 	}
 	return _data
 }
@@ -63,6 +66,9 @@ func (p *Player) Properties() map[string]interface{} {
 	}
 	properties["RoleName"] = p.RoleName
 	properties["DenyUserIds"] = p.DenyUserIds
+	if p.BlackListHashes != nil {
+		properties["BlackListHashes"] = p.BlackListHashes
+	}
 	properties["CreatedAt"] = p.CreatedAt
 	return properties
 }

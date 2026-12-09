@@ -30,6 +30,7 @@ type Namespace struct {
 	// Deprecated: this field is deprecated.
 	TransactionSetting         *TransactionSetting
 	TransactionSettingV2       *TransactionSettingV2
+	EnableBlackListRestriction bool
 	FollowScript               *ScriptSetting
 	UnfollowScript             *ScriptSetting
 	SendRequestScript          *ScriptSetting
@@ -52,6 +53,7 @@ type NamespaceOptions struct {
 	// Deprecated: this field is deprecated.
 	TransactionSetting         *TransactionSetting
 	TransactionSettingV2       *TransactionSettingV2
+	EnableBlackListRestriction bool
 	FollowScript               *ScriptSetting
 	UnfollowScript             *ScriptSetting
 	SendRequestScript          *ScriptSetting
@@ -80,6 +82,7 @@ func NewNamespace(
 		Description:                options.Description,
 		TransactionSetting:         options.TransactionSetting,
 		TransactionSettingV2:       options.TransactionSettingV2,
+		EnableBlackListRestriction: options.EnableBlackListRestriction,
 		FollowScript:               options.FollowScript,
 		UnfollowScript:             options.UnfollowScript,
 		SendRequestScript:          options.SendRequestScript,
@@ -121,6 +124,7 @@ func (p *Namespace) Properties() map[string]interface{} {
 	if p.TransactionSettingV2 != nil {
 		properties["TransactionSettingV2"] = p.TransactionSettingV2.Properties()
 	}
+	properties["EnableBlackListRestriction"] = p.EnableBlackListRestriction
 	if p.FollowScript != nil {
 		properties["FollowScript"] = p.FollowScript.Properties()
 	}
