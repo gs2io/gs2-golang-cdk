@@ -196,6 +196,23 @@ func RecoverStaminaByUserId(
 	}
 }
 
+func RecoverStaminaByRateByUserId(
+	namespaceName string,
+	staminaName string,
+	recoverRate int32,
+) AcquireAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["staminaName"] = staminaName
+	properties["recoverRate"] = recoverRate
+	return AcquireAction{
+		Action:  "Gs2Stamina:RecoverStaminaByRateByUserId",
+		Request: properties,
+	}
+}
+
 func RaiseMaxValueByUserId(
 	namespaceName string,
 	staminaName string,

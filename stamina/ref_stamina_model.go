@@ -39,6 +39,16 @@ func (p *StaminaModelRef) RecoverStamina(
 	)
 }
 
+func (p *StaminaModelRef) RecoverStaminaByRate(
+	recoverRate int32,
+) AcquireAction {
+	return RecoverStaminaByRateByUserId(
+		p.NamespaceName,
+		p.StaminaName,
+		recoverRate,
+	)
+}
+
 func (p *StaminaModelRef) RaiseMaxValue(
 	raiseValue int32,
 ) AcquireAction {
