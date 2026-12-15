@@ -122,6 +122,23 @@ func SubRankCapByUserId(
 	}
 }
 
+func DeleteStatusByUserId(
+	namespaceName string,
+	experienceName string,
+	propertyId string,
+) ConsumeAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["experienceName"] = experienceName
+	properties["propertyId"] = propertyId
+	return ConsumeAction{
+		Action:  "Gs2Experience:DeleteStatusByUserId",
+		Request: properties,
+	}
+}
+
 func AddExperienceByUserId(
 	namespaceName string,
 	experienceName string,
