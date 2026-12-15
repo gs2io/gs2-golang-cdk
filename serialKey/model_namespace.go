@@ -24,9 +24,10 @@ var _ = AcquireAction{}
 
 type Namespace struct {
 	CdkResource
-	stack       *Stack
-	Name        string
-	Description *string
+	stack          *Stack
+	Name           string
+	Description    *string
+	LockoutSetting *LockoutSetting
 	// Deprecated: this field is deprecated.
 	TransactionSetting   *TransactionSetting
 	TransactionSettingV2 *TransactionSettingV2
@@ -34,7 +35,8 @@ type Namespace struct {
 }
 
 type NamespaceOptions struct {
-	Description *string
+	Description    *string
+	LockoutSetting *LockoutSetting
 	// Deprecated: this field is deprecated.
 	TransactionSetting   *TransactionSetting
 	TransactionSettingV2 *TransactionSettingV2
@@ -50,6 +52,7 @@ func NewNamespace(
 		stack:                stack,
 		Name:                 name,
 		Description:          options.Description,
+		LockoutSetting:       options.LockoutSetting,
 		TransactionSetting:   options.TransactionSetting,
 		TransactionSettingV2: options.TransactionSettingV2,
 		LogSetting:           options.LogSetting,
@@ -72,6 +75,9 @@ func (p *Namespace) Properties() map[string]interface{} {
 	properties["Name"] = p.Name
 	if p.Description != nil {
 		properties["Description"] = p.Description
+	}
+	if p.LockoutSetting != nil {
+		properties["LockoutSetting"] = p.LockoutSetting.Properties()
 	}
 	if p.TransactionSetting != nil {
 		properties["TransactionSetting"] = p.TransactionSetting.Properties()
