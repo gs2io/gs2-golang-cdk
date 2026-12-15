@@ -44,6 +44,7 @@ type Namespace struct {
 	PassScript                *ScriptSetting
 	ErrorScript               *ScriptSetting
 	LowestStateMachineVersion *int64
+	AllowDeleteStatus         bool
 	LogSetting                *LogSetting
 }
 
@@ -57,6 +58,7 @@ type NamespaceOptions struct {
 	PassScript                *ScriptSetting
 	ErrorScript               *ScriptSetting
 	LowestStateMachineVersion *int64
+	AllowDeleteStatus         bool
 	LogSetting                *LogSetting
 }
 
@@ -76,6 +78,7 @@ func NewNamespace(
 		PassScript:                  options.PassScript,
 		ErrorScript:                 options.ErrorScript,
 		LowestStateMachineVersion:   options.LowestStateMachineVersion,
+		AllowDeleteStatus:           options.AllowDeleteStatus,
 		LogSetting:                  options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
@@ -116,6 +119,7 @@ func (p *Namespace) Properties() map[string]interface{} {
 	if p.LowestStateMachineVersion != nil {
 		properties["LowestStateMachineVersion"] = p.LowestStateMachineVersion
 	}
+	properties["AllowDeleteStatus"] = p.AllowDeleteStatus
 	if p.LogSetting != nil {
 		properties["LogSetting"] = p.LogSetting.Properties()
 	}
