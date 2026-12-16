@@ -28,22 +28,26 @@ type Namespace struct {
 	Name        string
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting          *TransactionSetting
-	TransactionSettingV2        *TransactionSettingV2
-	AssumeUserId                string
-	AcceptVersionScript         *ScriptSetting
-	CheckVersionTriggerScriptId *string
-	LogSetting                  *LogSetting
+	TransactionSetting                *TransactionSetting
+	TransactionSettingV2              *TransactionSettingV2
+	AssumeUserId                      string
+	EnforceOnAllRequests              bool
+	EnforcementExemptSecurityPolicyId *string
+	AcceptVersionScript               *ScriptSetting
+	CheckVersionTriggerScriptId       *string
+	LogSetting                        *LogSetting
 }
 
 type NamespaceOptions struct {
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting          *TransactionSetting
-	TransactionSettingV2        *TransactionSettingV2
-	AcceptVersionScript         *ScriptSetting
-	CheckVersionTriggerScriptId *string
-	LogSetting                  *LogSetting
+	TransactionSetting                *TransactionSetting
+	TransactionSettingV2              *TransactionSettingV2
+	EnforceOnAllRequests              bool
+	EnforcementExemptSecurityPolicyId *string
+	AcceptVersionScript               *ScriptSetting
+	CheckVersionTriggerScriptId       *string
+	LogSetting                        *LogSetting
 }
 
 func NewNamespace(
@@ -53,15 +57,17 @@ func NewNamespace(
 	options NamespaceOptions,
 ) *Namespace {
 	data := Namespace{
-		stack:                       stack,
-		Name:                        name,
-		AssumeUserId:                assumeUserId,
-		Description:                 options.Description,
-		TransactionSetting:          options.TransactionSetting,
-		TransactionSettingV2:        options.TransactionSettingV2,
-		AcceptVersionScript:         options.AcceptVersionScript,
-		CheckVersionTriggerScriptId: options.CheckVersionTriggerScriptId,
-		LogSetting:                  options.LogSetting,
+		stack:                             stack,
+		Name:                              name,
+		AssumeUserId:                      assumeUserId,
+		Description:                       options.Description,
+		TransactionSetting:                options.TransactionSetting,
+		TransactionSettingV2:              options.TransactionSettingV2,
+		EnforceOnAllRequests:              options.EnforceOnAllRequests,
+		EnforcementExemptSecurityPolicyId: options.EnforcementExemptSecurityPolicyId,
+		AcceptVersionScript:               options.AcceptVersionScript,
+		CheckVersionTriggerScriptId:       options.CheckVersionTriggerScriptId,
+		LogSetting:                        options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
 	stack.AddResource(&data.CdkResource)
@@ -89,6 +95,10 @@ func (p *Namespace) Properties() map[string]interface{} {
 		properties["TransactionSettingV2"] = p.TransactionSettingV2.Properties()
 	}
 	properties["AssumeUserId"] = p.AssumeUserId
+	properties["EnforceOnAllRequests"] = p.EnforceOnAllRequests
+	if p.EnforcementExemptSecurityPolicyId != nil {
+		properties["EnforcementExemptSecurityPolicyId"] = p.EnforcementExemptSecurityPolicyId
+	}
 	if p.AcceptVersionScript != nil {
 		properties["AcceptVersionScript"] = p.AcceptVersionScript.Properties()
 	}
