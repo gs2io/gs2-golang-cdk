@@ -126,12 +126,14 @@ func (p *Namespace) GetAttrNamespaceId() GetAttr {
 
 func (p *Namespace) MasterData(
 	versionModels []VersionModel,
+	maintenanceModels []MaintenanceModel,
 
 ) *Namespace {
 	NewCurrentMasterData(
 		p.stack,
 		p.Name,
 		versionModels,
+		maintenanceModels,
 	).AddDependsOn(
 		p,
 	)

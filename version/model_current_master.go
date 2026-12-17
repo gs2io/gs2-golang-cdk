@@ -24,22 +24,25 @@ var _ = AcquireAction{}
 
 type CurrentMasterData struct {
 	CdkResource
-	stack         *Stack
-	version       string
-	namespaceName string
-	versionModels []VersionModel
+	stack             *Stack
+	version           string
+	namespaceName     string
+	versionModels     []VersionModel
+	maintenanceModels []MaintenanceModel
 }
 
 func NewCurrentMasterData(
 	stack *Stack,
 	namespaceName string,
 	versionModels []VersionModel,
+	maintenanceModels []MaintenanceModel,
 ) *CurrentMasterData {
 	self := CurrentMasterData{
-		stack:         stack,
-		version:       "2019-10-09",
-		namespaceName: namespaceName,
-		versionModels: versionModels,
+		stack:             stack,
+		version:           "2019-10-09",
+		namespaceName:     namespaceName,
+		versionModels:     versionModels,
+		maintenanceModels: maintenanceModels,
 	}
 	self.CdkResource = NewCdkResource(&self)
 	stack.AddResource(&self.CdkResource)
@@ -59,11 +62,16 @@ func (p *CurrentMasterData) Properties() map[string]interface{} {
 	for i, item := range p.versionModels {
 		versionModels[i] = item.Properties()
 	}
+	maintenanceModels := make([]map[string]interface{}, len(p.maintenanceModels))
+	for i, item := range p.maintenanceModels {
+		maintenanceModels[i] = item.Properties()
+	}
 	return map[string]interface{}{
 		"NamespaceName": p.namespaceName,
 		"Settings": map[string]interface{}{
-			"version":       p.version,
-			"versionModels": versionModels,
+			"version":           p.version,
+			"versionModels":     versionModels,
+			"maintenanceModels": maintenanceModels,
 		},
 	}
 }

@@ -35,6 +35,15 @@ func (p *NamespaceRef) VersionModel(
 	}
 }
 
+func (p *NamespaceRef) MaintenanceModel(
+	maintenanceName string,
+) *MaintenanceModelRef {
+	return &MaintenanceModelRef{
+		NamespaceName:   p.NamespaceName,
+		MaintenanceName: maintenanceName,
+	}
+}
+
 func (p *NamespaceRef) Grn() string {
 	return NewJoin(
 		":",
