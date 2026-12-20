@@ -22,6 +22,21 @@ import (
 
 var _ = AcquireAction{}
 
+func DeleteStatusByUserId(
+	namespaceName string,
+	statusName string,
+) ConsumeAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["statusName"] = statusName
+	return ConsumeAction{
+		Action:  "Gs2StateMachine:DeleteStatusByUserId",
+		Request: properties,
+	}
+}
+
 func StartStateMachineByUserId(
 	namespaceName string,
 	args *string,

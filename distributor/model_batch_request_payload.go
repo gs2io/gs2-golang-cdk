@@ -40,6 +40,7 @@ const BatchRequestPayloadServiceExperience = BatchRequestPayloadService("experie
 const BatchRequestPayloadServiceFormation = BatchRequestPayloadService("formation")
 const BatchRequestPayloadServiceFriend = BatchRequestPayloadService("friend")
 const BatchRequestPayloadServiceGateway = BatchRequestPayloadService("gateway")
+const BatchRequestPayloadServiceGlobalCounter = BatchRequestPayloadService("globalCounter")
 const BatchRequestPayloadServiceGrade = BatchRequestPayloadService("grade")
 const BatchRequestPayloadServiceGuard = BatchRequestPayloadService("guard")
 const BatchRequestPayloadServiceGuild = BatchRequestPayloadService("guild")
