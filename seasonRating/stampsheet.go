@@ -21,3 +21,18 @@ import (
 )
 
 var _ = AcquireAction{}
+
+func MarkSeasonRewardReceivedByUserId(
+	namespaceName string,
+	seasonName string,
+) ConsumeAction {
+	properties := map[string]interface{}{
+		"userId": "#{userId}",
+	}
+	properties["namespaceName"] = namespaceName
+	properties["seasonName"] = seasonName
+	return ConsumeAction{
+		Action:  "Gs2SeasonRating:MarkSeasonRewardReceivedByUserId",
+		Request: properties,
+	}
+}

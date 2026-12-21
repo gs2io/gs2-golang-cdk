@@ -23,15 +23,17 @@ import (
 var _ = AcquireAction{}
 
 type TierModel struct {
-	Metadata           *string
-	RaiseRankBonus     int32
-	EntryFee           int32
-	MinimumChangePoint int32
-	MaximumChangePoint int32
+	Metadata             *string
+	RaiseRankBonus       int32
+	EntryFee             int32
+	MinimumChangePoint   int32
+	MaximumChangePoint   int32
+	RewardAcquireActions []AcquireAction
 }
 
 type TierModelOptions struct {
-	Metadata *string
+	Metadata             *string
+	RewardAcquireActions []AcquireAction
 }
 
 func NewTierModel(
@@ -42,11 +44,12 @@ func NewTierModel(
 	options TierModelOptions,
 ) TierModel {
 	_data := TierModel{
-		RaiseRankBonus:     raiseRankBonus,
-		EntryFee:           entryFee,
-		MinimumChangePoint: minimumChangePoint,
-		MaximumChangePoint: maximumChangePoint,
-		Metadata:           options.Metadata,
+		RaiseRankBonus:       raiseRankBonus,
+		EntryFee:             entryFee,
+		MinimumChangePoint:   minimumChangePoint,
+		MaximumChangePoint:   maximumChangePoint,
+		Metadata:             options.Metadata,
+		RewardAcquireActions: options.RewardAcquireActions,
 	}
 	return _data
 }
@@ -60,5 +63,12 @@ func (p *TierModel) Properties() map[string]interface{} {
 	properties["EntryFee"] = p.EntryFee
 	properties["MinimumChangePoint"] = p.MinimumChangePoint
 	properties["MaximumChangePoint"] = p.MaximumChangePoint
+	{
+		values := make([]map[string]interface{}, len(p.RewardAcquireActions))
+		for i, element := range p.RewardAcquireActions {
+			values[i] = element.Properties()
+		}
+		properties["RewardAcquireActions"] = values
+	}
 	return properties
 }
