@@ -26,10 +26,12 @@ type CampaignModel struct {
 	Name               string
 	Metadata           *string
 	EnableCampaignCode bool
+	AcquireActions     []AcquireAction
 }
 
 type CampaignModelOptions struct {
-	Metadata *string
+	Metadata       *string
+	AcquireActions []AcquireAction
 }
 
 func NewCampaignModel(
@@ -41,6 +43,7 @@ func NewCampaignModel(
 		Name:               name,
 		EnableCampaignCode: enableCampaignCode,
 		Metadata:           options.Metadata,
+		AcquireActions:     options.AcquireActions,
 	}
 	return _data
 }
@@ -52,5 +55,12 @@ func (p *CampaignModel) Properties() map[string]interface{} {
 		properties["Metadata"] = p.Metadata
 	}
 	properties["EnableCampaignCode"] = p.EnableCampaignCode
+	{
+		values := make([]map[string]interface{}, len(p.AcquireActions))
+		for i, element := range p.AcquireActions {
+			values[i] = element.Properties()
+		}
+		properties["AcquireActions"] = values
+	}
 	return properties
 }

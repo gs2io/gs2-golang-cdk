@@ -55,6 +55,15 @@ func (p *NamespaceRef) IssueOnce(
 	)
 }
 
+func (p *NamespaceRef) AcquireCampaignReward(
+	code string,
+) AcquireAction {
+	return AcquireCampaignRewardByUserId(
+		p.NamespaceName,
+		code,
+	)
+}
+
 func (p *NamespaceRef) VerifyCode(
 	code string,
 	verifyType string,
