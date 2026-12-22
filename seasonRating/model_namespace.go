@@ -28,17 +28,19 @@ type Namespace struct {
 	Name        string
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting   TransactionSetting
-	TransactionSettingV2 *TransactionSettingV2
-	LogSetting           *LogSetting
+	TransactionSetting       TransactionSetting
+	TransactionSettingV2     *TransactionSettingV2
+	ChangeRatingNotification *NotificationSetting
+	LogSetting               *LogSetting
 }
 
 type NamespaceOptions struct {
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting   TransactionSetting
-	TransactionSettingV2 *TransactionSettingV2
-	LogSetting           *LogSetting
+	TransactionSetting       TransactionSetting
+	TransactionSettingV2     *TransactionSettingV2
+	ChangeRatingNotification *NotificationSetting
+	LogSetting               *LogSetting
 }
 
 func NewNamespace(
@@ -47,12 +49,13 @@ func NewNamespace(
 	options NamespaceOptions,
 ) *Namespace {
 	data := Namespace{
-		stack:                stack,
-		Name:                 name,
-		Description:          options.Description,
-		TransactionSetting:   options.TransactionSetting,
-		TransactionSettingV2: options.TransactionSettingV2,
-		LogSetting:           options.LogSetting,
+		stack:                    stack,
+		Name:                     name,
+		Description:              options.Description,
+		TransactionSetting:       options.TransactionSetting,
+		TransactionSettingV2:     options.TransactionSettingV2,
+		ChangeRatingNotification: options.ChangeRatingNotification,
+		LogSetting:               options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
 	stack.AddResource(&data.CdkResource)
@@ -76,6 +79,9 @@ func (p *Namespace) Properties() map[string]interface{} {
 	properties["TransactionSetting"] = p.TransactionSetting.Properties()
 	if p.TransactionSettingV2 != nil {
 		properties["TransactionSettingV2"] = p.TransactionSettingV2.Properties()
+	}
+	if p.ChangeRatingNotification != nil {
+		properties["ChangeRatingNotification"] = p.ChangeRatingNotification.Properties()
 	}
 	if p.LogSetting != nil {
 		properties["LogSetting"] = p.LogSetting.Properties()
