@@ -24,11 +24,15 @@ var _ = AcquireAction{}
 
 func DeleteProgressByUserId(
 	namespaceName string,
+	transactionId *string,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
 	}
 	properties["namespaceName"] = namespaceName
+	if transactionId != nil {
+		properties["transactionId"] = transactionId
+	}
 	return ConsumeAction{
 		Action:  "Gs2Quest:DeleteProgressByUserId",
 		Request: properties,

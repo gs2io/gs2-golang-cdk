@@ -80,11 +80,15 @@ func UnleashByUserId(
 
 func DeleteProgressByUserId(
 	namespaceName string,
+	progressName *string,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
 	}
 	properties["namespaceName"] = namespaceName
+	if progressName != nil {
+		properties["progressName"] = progressName
+	}
 	return ConsumeAction{
 		Action:  "Gs2Enhance:DeleteProgressByUserId",
 		Request: properties,
