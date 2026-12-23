@@ -28,17 +28,23 @@ type Namespace struct {
 	Name        string
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting   TransactionSetting
-	TransactionSettingV2 *TransactionSettingV2
-	LogSetting           *LogSetting
+	TransactionSetting             TransactionSetting
+	TransactionSettingV2           *TransactionSettingV2
+	PutGlobalRankingScoreScript    *ScriptSetting
+	PutClusterRankingScoreScript   *ScriptSetting
+	PutSubscribeRankingScoreScript *ScriptSetting
+	LogSetting                     *LogSetting
 }
 
 type NamespaceOptions struct {
 	Description *string
 	// Deprecated: this field is deprecated.
-	TransactionSetting   TransactionSetting
-	TransactionSettingV2 *TransactionSettingV2
-	LogSetting           *LogSetting
+	TransactionSetting             TransactionSetting
+	TransactionSettingV2           *TransactionSettingV2
+	PutGlobalRankingScoreScript    *ScriptSetting
+	PutClusterRankingScoreScript   *ScriptSetting
+	PutSubscribeRankingScoreScript *ScriptSetting
+	LogSetting                     *LogSetting
 }
 
 func NewNamespace(
@@ -47,12 +53,15 @@ func NewNamespace(
 	options NamespaceOptions,
 ) *Namespace {
 	data := Namespace{
-		stack:                stack,
-		Name:                 name,
-		Description:          options.Description,
-		TransactionSetting:   options.TransactionSetting,
-		TransactionSettingV2: options.TransactionSettingV2,
-		LogSetting:           options.LogSetting,
+		stack:                          stack,
+		Name:                           name,
+		Description:                    options.Description,
+		TransactionSetting:             options.TransactionSetting,
+		TransactionSettingV2:           options.TransactionSettingV2,
+		PutGlobalRankingScoreScript:    options.PutGlobalRankingScoreScript,
+		PutClusterRankingScoreScript:   options.PutClusterRankingScoreScript,
+		PutSubscribeRankingScoreScript: options.PutSubscribeRankingScoreScript,
+		LogSetting:                     options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
 	stack.AddResource(&data.CdkResource)
@@ -76,6 +85,15 @@ func (p *Namespace) Properties() map[string]interface{} {
 	properties["TransactionSetting"] = p.TransactionSetting.Properties()
 	if p.TransactionSettingV2 != nil {
 		properties["TransactionSettingV2"] = p.TransactionSettingV2.Properties()
+	}
+	if p.PutGlobalRankingScoreScript != nil {
+		properties["PutGlobalRankingScoreScript"] = p.PutGlobalRankingScoreScript.Properties()
+	}
+	if p.PutClusterRankingScoreScript != nil {
+		properties["PutClusterRankingScoreScript"] = p.PutClusterRankingScoreScript.Properties()
+	}
+	if p.PutSubscribeRankingScoreScript != nil {
+		properties["PutSubscribeRankingScoreScript"] = p.PutSubscribeRankingScoreScript.Properties()
 	}
 	if p.LogSetting != nil {
 		properties["LogSetting"] = p.LogSetting.Properties()
