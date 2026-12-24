@@ -44,12 +44,16 @@ func VerifyStatusByUserId(
 func MarkResetByUserId(
 	namespaceName string,
 	propertyId string,
+	expectedRevision *int64,
 ) ConsumeAction {
 	properties := map[string]interface{}{
 		"userId": "#{userId}",
 	}
 	properties["namespaceName"] = namespaceName
 	properties["propertyId"] = propertyId
+	if expectedRevision != nil {
+		properties["expectedRevision"] = expectedRevision
+	}
 	return ConsumeAction{
 		Action:  "Gs2SkillTree:MarkResetByUserId",
 		Request: properties,

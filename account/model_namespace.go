@@ -42,6 +42,7 @@ type Namespace struct {
 	RequestDeletionScript                   *ScriptSetting
 	CancelDeletionScript                    *ScriptSetting
 	ExecuteDeletionScript                   *ScriptSetting
+	RevocationSetting                       *RevocationSetting
 	LogSetting                              *LogSetting
 }
 
@@ -62,6 +63,7 @@ type NamespaceOptions struct {
 	RequestDeletionScript                   *ScriptSetting
 	CancelDeletionScript                    *ScriptSetting
 	ExecuteDeletionScript                   *ScriptSetting
+	RevocationSetting                       *RevocationSetting
 	LogSetting                              *LogSetting
 }
 
@@ -88,6 +90,7 @@ func NewNamespace(
 		RequestDeletionScript:                   options.RequestDeletionScript,
 		CancelDeletionScript:                    options.CancelDeletionScript,
 		ExecuteDeletionScript:                   options.ExecuteDeletionScript,
+		RevocationSetting:                       options.RevocationSetting,
 		LogSetting:                              options.LogSetting,
 	}
 	data.CdkResource = NewCdkResource(&data)
@@ -146,6 +149,9 @@ func (p *Namespace) Properties() map[string]interface{} {
 	}
 	if p.ExecuteDeletionScript != nil {
 		properties["ExecuteDeletionScript"] = p.ExecuteDeletionScript.Properties()
+	}
+	if p.RevocationSetting != nil {
+		properties["RevocationSetting"] = p.RevocationSetting.Properties()
 	}
 	if p.LogSetting != nil {
 		properties["LogSetting"] = p.LogSetting.Properties()

@@ -25,6 +25,7 @@ var _ = AcquireAction{}
 type OpenIdConnectSetting struct {
 	ConfigurationPath      string
 	ClientId               string
+	AllowedClientIds       []string
 	ClientSecret           *string
 	AppleTeamId            *string
 	AppleKeyId             *string
@@ -35,6 +36,7 @@ type OpenIdConnectSetting struct {
 }
 
 type OpenIdConnectSettingOptions struct {
+	AllowedClientIds       []string
 	ClientSecret           *string
 	AppleTeamId            *string
 	AppleKeyId             *string
@@ -52,6 +54,7 @@ func NewOpenIdConnectSetting(
 	_data := OpenIdConnectSetting{
 		ConfigurationPath:      configurationPath,
 		ClientId:               clientId,
+		AllowedClientIds:       options.AllowedClientIds,
 		ClientSecret:           options.ClientSecret,
 		AppleTeamId:            options.AppleTeamId,
 		AppleKeyId:             options.AppleKeyId,
@@ -67,6 +70,7 @@ func (p *OpenIdConnectSetting) Properties() map[string]interface{} {
 	properties := map[string]interface{}{}
 	properties["ConfigurationPath"] = p.ConfigurationPath
 	properties["ClientId"] = p.ClientId
+	properties["AllowedClientIds"] = p.AllowedClientIds
 	if p.ClientSecret != nil {
 		properties["ClientSecret"] = p.ClientSecret
 	}

@@ -45,9 +45,11 @@ type AccountDeletionSetting struct {
 	GracePeriodMinutes     int32
 	LoginDuringGracePeriod AccountDeletionSettingLoginDuringGracePeriod
 	CleanUserDataScope     AccountDeletionSettingCleanUserDataScope
+	AllowImmediateDeletion *bool
 }
 
 type AccountDeletionSettingOptions struct {
+	AllowImmediateDeletion *bool
 }
 
 func NewAccountDeletionSetting(
@@ -60,6 +62,7 @@ func NewAccountDeletionSetting(
 		GracePeriodMinutes:     gracePeriodMinutes,
 		LoginDuringGracePeriod: loginDuringGracePeriod,
 		CleanUserDataScope:     cleanUserDataScope,
+		AllowImmediateDeletion: options.AllowImmediateDeletion,
 	}
 	return _data
 }
@@ -69,5 +72,8 @@ func (p *AccountDeletionSetting) Properties() map[string]interface{} {
 	properties["GracePeriodMinutes"] = p.GracePeriodMinutes
 	properties["LoginDuringGracePeriod"] = p.LoginDuringGracePeriod
 	properties["CleanUserDataScope"] = p.CleanUserDataScope
+	if p.AllowImmediateDeletion != nil {
+		properties["AllowImmediateDeletion"] = p.AllowImmediateDeletion
+	}
 	return properties
 }
