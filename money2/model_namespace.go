@@ -49,6 +49,7 @@ type Namespace struct {
 	RenewScript                          *string
 	UnsubscribeScript                    *string
 	TakeOverScript                       *ScriptSetting
+	RefundScript                         *string
 	ChangeSubscriptionStatusNotification *NotificationSetting
 	LogSetting                           *LogSetting
 }
@@ -65,6 +66,7 @@ type NamespaceOptions struct {
 	RenewScript                          *string
 	UnsubscribeScript                    *string
 	TakeOverScript                       *ScriptSetting
+	RefundScript                         *string
 	ChangeSubscriptionStatusNotification *NotificationSetting
 	LogSetting                           *LogSetting
 }
@@ -93,6 +95,7 @@ func NewNamespace(
 		RenewScript:                          options.RenewScript,
 		UnsubscribeScript:                    options.UnsubscribeScript,
 		TakeOverScript:                       options.TakeOverScript,
+		RefundScript:                         options.RefundScript,
 		ChangeSubscriptionStatusNotification: options.ChangeSubscriptionStatusNotification,
 		LogSetting:                           options.LogSetting,
 	}
@@ -144,6 +147,9 @@ func (p *Namespace) Properties() map[string]interface{} {
 	}
 	if p.TakeOverScript != nil {
 		properties["TakeOverScript"] = p.TakeOverScript.Properties()
+	}
+	if p.RefundScript != nil {
+		properties["RefundScript"] = p.RefundScript
 	}
 	if p.ChangeSubscriptionStatusNotification != nil {
 		properties["ChangeSubscriptionStatusNotification"] = p.ChangeSubscriptionStatusNotification.Properties()
