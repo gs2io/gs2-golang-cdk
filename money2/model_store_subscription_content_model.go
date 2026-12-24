@@ -31,6 +31,15 @@ func (p StoreSubscriptionContentModelTriggerExtendMode) Pointer() *StoreSubscrip
 	return &p
 }
 
+type StoreSubscriptionContentModelTriggerStartMode string
+
+const StoreSubscriptionContentModelTriggerStartModeRenew = StoreSubscriptionContentModelTriggerStartMode("renew")
+const StoreSubscriptionContentModelTriggerStartModeKeep = StoreSubscriptionContentModelTriggerStartMode("keep")
+
+func (p StoreSubscriptionContentModelTriggerStartMode) Pointer() *StoreSubscriptionContentModelTriggerStartMode {
+	return &p
+}
+
 type StoreSubscriptionContentModel struct {
 	Name                string
 	Metadata            *string
@@ -38,6 +47,7 @@ type StoreSubscriptionContentModel struct {
 	TriggerName         string
 	TriggerExtendMode   StoreSubscriptionContentModelTriggerExtendMode
 	RollupHour          *int32
+	TriggerStartMode    StoreSubscriptionContentModelTriggerStartMode
 	ReallocateSpanDays  int32
 	AppleAppStore       *AppleAppStoreSubscriptionContent
 	GooglePlay          *GooglePlaySubscriptionContent
@@ -55,6 +65,7 @@ func NewStoreSubscriptionContentModel(
 	scheduleNamespaceId string,
 	triggerName string,
 	triggerExtendMode StoreSubscriptionContentModelTriggerExtendMode,
+	triggerStartMode StoreSubscriptionContentModelTriggerStartMode,
 	reallocateSpanDays int32,
 	options StoreSubscriptionContentModelOptions,
 ) StoreSubscriptionContentModel {
@@ -63,6 +74,7 @@ func NewStoreSubscriptionContentModel(
 		ScheduleNamespaceId: scheduleNamespaceId,
 		TriggerName:         triggerName,
 		TriggerExtendMode:   triggerExtendMode,
+		TriggerStartMode:    triggerStartMode,
 		ReallocateSpanDays:  reallocateSpanDays,
 		Metadata:            options.Metadata,
 		RollupHour:          options.RollupHour,
@@ -82,6 +94,7 @@ func NewStoreSubscriptionContentModelTriggerExtendModeIsJust(
 	name string,
 	scheduleNamespaceId string,
 	triggerName string,
+	triggerStartMode StoreSubscriptionContentModelTriggerStartMode,
 	reallocateSpanDays int32,
 	options StoreSubscriptionContentModelTriggerExtendModeIsJustOptions,
 ) StoreSubscriptionContentModel {
@@ -90,6 +103,7 @@ func NewStoreSubscriptionContentModelTriggerExtendModeIsJust(
 		scheduleNamespaceId,
 		triggerName,
 		StoreSubscriptionContentModelTriggerExtendModeJust,
+		triggerStartMode,
 		reallocateSpanDays,
 		StoreSubscriptionContentModelOptions{
 			Metadata:      options.Metadata,
@@ -109,6 +123,7 @@ func NewStoreSubscriptionContentModelTriggerExtendModeIsRollupHour(
 	name string,
 	scheduleNamespaceId string,
 	triggerName string,
+	triggerStartMode StoreSubscriptionContentModelTriggerStartMode,
 	reallocateSpanDays int32,
 	rollupHour int32,
 	options StoreSubscriptionContentModelTriggerExtendModeIsRollupHourOptions,
@@ -118,6 +133,7 @@ func NewStoreSubscriptionContentModelTriggerExtendModeIsRollupHour(
 		scheduleNamespaceId,
 		triggerName,
 		StoreSubscriptionContentModelTriggerExtendModeRollupHour,
+		triggerStartMode,
 		reallocateSpanDays,
 		StoreSubscriptionContentModelOptions{
 			Metadata:      options.Metadata,
@@ -140,6 +156,7 @@ func (p *StoreSubscriptionContentModel) Properties() map[string]interface{} {
 	if p.RollupHour != nil {
 		properties["RollupHour"] = p.RollupHour
 	}
+	properties["TriggerStartMode"] = p.TriggerStartMode
 	properties["ReallocateSpanDays"] = p.ReallocateSpanDays
 	if p.AppleAppStore != nil {
 		properties["AppleAppStore"] = p.AppleAppStore.Properties()
