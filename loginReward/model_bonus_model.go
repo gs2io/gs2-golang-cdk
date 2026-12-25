@@ -40,6 +40,15 @@ func (p BonusModelRepeat) Pointer() *BonusModelRepeat {
 	return &p
 }
 
+type BonusModelResetOnMissedDay string
+
+const BonusModelResetOnMissedDayEnabled = BonusModelResetOnMissedDay("enabled")
+const BonusModelResetOnMissedDayDisabled = BonusModelResetOnMissedDay("disabled")
+
+func (p BonusModelResetOnMissedDay) Pointer() *BonusModelResetOnMissedDay {
+	return &p
+}
+
 type BonusModelMissedReceiveRelief string
 
 const BonusModelMissedReceiveReliefEnabled = BonusModelMissedReceiveRelief("enabled")
@@ -56,6 +65,7 @@ type BonusModel struct {
 	PeriodEventId                     *string
 	ResetHour                         *int32
 	Repeat                            *BonusModelRepeat
+	ResetOnMissedDay                  *BonusModelResetOnMissedDay
 	Rewards                           []Reward
 	MissedReceiveRelief               BonusModelMissedReceiveRelief
 	MissedReceiveReliefVerifyActions  []VerifyAction
@@ -67,6 +77,7 @@ type BonusModelOptions struct {
 	PeriodEventId                     *string
 	ResetHour                         *int32
 	Repeat                            *BonusModelRepeat
+	ResetOnMissedDay                  *BonusModelResetOnMissedDay
 	Rewards                           []Reward
 	MissedReceiveReliefVerifyActions  []VerifyAction
 	MissedReceiveReliefConsumeActions []ConsumeAction
@@ -86,6 +97,7 @@ func NewBonusModel(
 		PeriodEventId:                     options.PeriodEventId,
 		ResetHour:                         options.ResetHour,
 		Repeat:                            options.Repeat,
+		ResetOnMissedDay:                  options.ResetOnMissedDay,
 		Rewards:                           options.Rewards,
 		MissedReceiveReliefVerifyActions:  options.MissedReceiveReliefVerifyActions,
 		MissedReceiveReliefConsumeActions: options.MissedReceiveReliefConsumeActions,
@@ -132,6 +144,7 @@ func NewBonusModelModeIsStreaming(
 	name string,
 	missedReceiveRelief BonusModelMissedReceiveRelief,
 	repeat BonusModelRepeat,
+	resetOnMissedDay BonusModelResetOnMissedDay,
 	options BonusModelModeIsStreamingOptions,
 ) BonusModel {
 	return NewBonusModel(
@@ -142,6 +155,7 @@ func NewBonusModelModeIsStreaming(
 			Metadata:                          options.Metadata,
 			PeriodEventId:                     options.PeriodEventId,
 			Repeat:                            &repeat,
+			ResetOnMissedDay:                  &resetOnMissedDay,
 			Rewards:                           options.Rewards,
 			MissedReceiveReliefVerifyActions:  options.MissedReceiveReliefVerifyActions,
 			MissedReceiveReliefConsumeActions: options.MissedReceiveReliefConsumeActions,
@@ -218,6 +232,9 @@ func (p *BonusModel) Properties() map[string]interface{} {
 	}
 	if p.Repeat != nil {
 		properties["Repeat"] = p.Repeat
+	}
+	if p.ResetOnMissedDay != nil {
+		properties["ResetOnMissedDay"] = p.ResetOnMissedDay
 	}
 	{
 		values := make([]map[string]interface{}, len(p.Rewards))
